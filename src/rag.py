@@ -22,8 +22,9 @@ from typing import List, Dict, Any, Tuple
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from retriever import retrieve_top_k
+from lc_tools import RETRIEVE_TOP_K_TOOL
 
+TOP_K = 5
 
 # Relevance threshold for retrieval (lower = stricter)
 RELEVANCE_DISTANCE_THRESHOLD = 0.75
@@ -111,7 +112,8 @@ def grounded_answer(question: str, top_k: int = 5) -> Dict[str, Any]:
     # --------------------------------------------------
     # Step 1: Retrieve candidate chunks
     # --------------------------------------------------
-    retrieved = retrieve_top_k(question, k=top_k)
+    retrieved = RETRIEVE_TOP_K_TOOL.invoke({"query": question, "k": TOP_K})
+
 
     # --------------------------------------------------
     # Step 2: Relevance gate (VERY IMPORTANT)
